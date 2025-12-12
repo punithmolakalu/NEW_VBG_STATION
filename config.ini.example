@@ -1,0 +1,47 @@
+[Arroyo]
+# Device Mode Options:
+#   combo = Single device handles both TEC and Laser (default)
+#   separate = Two separate devices (one TEC, one Laser)
+#   tec_only = Combo device used only for TEC control
+#   laser_only = Combo device used only for Laser control
+mode = combo
+
+# For combo mode or single-device modes (tec_only, laser_only):
+port = 
+
+# For separate mode only (leave empty for auto-detect):
+tec_port = 
+laser_port = 
+
+# Simulation mode (for testing without hardware)
+simulation = False
+
+# Maximum laser current limit (in mA)
+max_current_ma = 500.0
+
+[Ando]
+# GPIB address (leave empty for auto-detect)
+gpib_address = 
+
+# Simulation mode
+simulation = False
+
+[Database]
+# Enable database logging
+enabled = True
+
+# SQL Server connection
+server = 451-srv-ipssql1\ipssqlsrv
+database = IPSMES
+
+[Recipes]
+# Default recipe directory path (relative to executable or absolute)
+default_path = recipes
+
+# Optional: Default recipe file to load on startup
+default_recipe = 
+
+[Test]
+# Auto-center wavelength before test
+auto_center_wavelength = True
+

@@ -1,0 +1,237 @@
+2025-11-22 11:54:14,431 - controllers.ando_controller - INFO - Connected to Ando OSA at GPIB0::1::INSTR
+DEBUG: Setting laser current: 0.3A -> 300.0mA (command: LASER:LDI 300.0)
+2025-11-22 11:55:45,019 - views.test_execution_tab - INFO - Stopped async status update worker
+2025-11-22 11:55:45,020 - controllers.test_execution - INFO - Configuring Ando OSA: Center WL=975.600nm, Span=1.00nm, Resolution=0.001nm, Sensitivity=MID
+2025-11-22 11:55:45,906 - controllers.test_execution - INFO - [TIMING] Configure sweep: 886.0ms
+2025-11-22 11:55:45,912 - controllers.test_execution - INFO - [TIMING] Set sensitivity: 6.0ms
+2025-11-22 11:55:46,505 - controllers.test_execution - INFO - [TIMING] Set DFB_ANALYSIS: 592.3ms
+2025-11-22 11:55:46,852 - controllers.test_execution - INFO - Continuous scan enabled - Ando set to repeat mode
+2025-11-22 11:55:46,853 - controllers.test_execution - INFO - [TIMING] Set repeat mode: 348.7ms
+2025-11-22 11:55:46,854 - controllers.test_execution - INFO - [TIMING] Set initial temperature: 1.0ms
+2025-11-22 11:55:46,854 - controllers.test_execution - INFO - [TIMING] Enable TEC: 0.0ms
+DEBUG: Setting laser current: 0.3A -> 300.0mA (command: LASER:LDI 300.0)
+2025-11-22 11:55:46,855 - controllers.test_execution - INFO - [TIMING] Set laser current: 1.0ms
+2025-11-22 11:55:46,855 - controllers.test_execution - INFO - [TIMING] Enable laser: 0.0ms
+2025-11-22 11:55:47,356 - controllers.test_execution - INFO - [TIMING] Laser stabilization wait: 501.0ms
+2025-11-22 11:55:47,357 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.00°C ===
+2025-11-22 11:55:47,358 - controllers.test_execution - INFO - [TIMING] Set temperature: 0.0ms
+2025-11-22 11:55:47,559 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.5ms
+2025-11-22 11:55:47,559 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:47,559 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:47,874 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 313.1ms
+2025-11-22 11:55:48,321 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 446.0ms
+2025-11-22 11:55:48,322 - controllers.test_execution - INFO - [TIMING] Total measurement time: 762.3ms
+2025-11-22 11:55:48,322 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.00°C: 964.8ms ===
+2025-11-22 11:55:48,322 - controllers.test_execution - INFO - Measurement at 25.00°C: FWHM=0.052nm, SMSR=41.22, PeakWL=975.55       
+2025-11-22 11:55:48,338 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.10°C ===
+2025-11-22 11:55:48,354 - controllers.test_execution - INFO - [TIMING] Set temperature: 8.0ms
+2025-11-22 11:55:48,555 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.3ms
+2025-11-22 11:55:48,555 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:48,556 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:48,557 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:49,709 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1151.9ms
+2025-11-22 11:55:49,709 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1153.9ms
+2025-11-22 11:55:49,709 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.10°C: 1370.7ms ===
+2025-11-22 11:55:49,710 - controllers.test_execution - INFO - Measurement at 25.10°C: FWHM=0.017nm, SMSR=49.64, PeakWL=975.544
+2025-11-22 11:55:49,726 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.20°C ===
+2025-11-22 11:55:49,737 - controllers.test_execution - INFO - [TIMING] Set temperature: 1.0ms
+2025-11-22 11:55:49,939 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.6ms
+2025-11-22 11:55:49,939 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:49,939 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:49,941 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 2.0ms
+2025-11-22 11:55:50,350 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 409.1ms
+2025-11-22 11:55:50,350 - controllers.test_execution - INFO - [TIMING] Total measurement time: 411.1ms
+2025-11-22 11:55:50,350 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.20°C: 623.9ms ===
+2025-11-22 11:55:50,350 - controllers.test_execution - INFO - Measurement at 25.20°C: FWHM=0.017nm, SMSR=49.64, PeakWL=975.544      
+2025-11-22 11:55:50,351 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.30°C ===
+2025-11-22 11:55:50,399 - controllers.test_execution - INFO - [TIMING] Set temperature: 30.2ms
+2025-11-22 11:55:50,600 - controllers.test_execution - INFO - [TIMING] Delay wait: 201.0ms
+2025-11-22 11:55:50,600 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:50,601 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:50,602 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:51,620 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1017.9ms
+2025-11-22 11:55:51,620 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1019.9ms
+2025-11-22 11:55:51,620 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.30°C: 1268.7ms ===
+2025-11-22 11:55:51,621 - controllers.test_execution - INFO - Measurement at 25.30°C: FWHM=0.022nm, SMSR=49.48, PeakWL=975.514
+2025-11-22 11:55:51,644 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.40°C ===
+2025-11-22 11:55:51,652 - controllers.test_execution - INFO - [TIMING] Set temperature: 1.0ms
+2025-11-22 11:55:51,853 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.7ms
+2025-11-22 11:55:51,853 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:51,854 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:51,855 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:52,946 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1091.5ms
+2025-11-22 11:55:52,946 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1093.5ms
+2025-11-22 11:55:52,947 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.40°C: 1302.7ms ===
+2025-11-22 11:55:52,947 - controllers.test_execution - INFO - Measurement at 25.40°C: FWHM=0.022nm, SMSR=49.29, PeakWL=975.506      
+2025-11-22 11:55:52,952 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.50°C ===
+2025-11-22 11:55:52,974 - controllers.test_execution - INFO - [TIMING] Set temperature: 8.0ms
+2025-11-22 11:55:53,175 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.9ms
+2025-11-22 11:55:53,176 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:53,176 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:53,177 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:54,308 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1129.5ms
+2025-11-22 11:55:54,309 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1132.7ms
+2025-11-22 11:55:54,309 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.50°C: 1356.5ms ===
+2025-11-22 11:55:54,309 - controllers.test_execution - INFO - Measurement at 25.50°C: FWHM=0.022nm, SMSR=48.69, PeakWL=975.514      
+2025-11-22 11:55:54,309 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.60°C ===
+2025-11-22 11:55:54,339 - controllers.test_execution - INFO - [TIMING] Set temperature: 30.5ms
+2025-11-22 11:55:54,546 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.8ms
+2025-11-22 11:55:54,547 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:54,548 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:54,550 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.5ms
+2025-11-22 11:55:54,975 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 424.9ms
+2025-11-22 11:55:54,975 - controllers.test_execution - INFO - [TIMING] Total measurement time: 429.0ms
+2025-11-22 11:55:54,975 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.60°C: 666.3ms ===
+2025-11-22 11:55:54,975 - controllers.test_execution - INFO - Measurement at 25.60°C: FWHM=0.022nm, SMSR=48.69, PeakWL=975.514      
+2025-11-22 11:55:54,988 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.70°C ===
+2025-11-22 11:55:55,005 - controllers.test_execution - INFO - [TIMING] Set temperature: 5.0ms
+2025-11-22 11:55:55,217 - controllers.test_execution - INFO - [TIMING] Delay wait: 206.7ms
+2025-11-22 11:55:55,217 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:55,219 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:55,220 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:56,198 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 977.4ms
+2025-11-22 11:55:56,198 - controllers.test_execution - INFO - [TIMING] Total measurement time: 980.8ms
+2025-11-22 11:55:56,198 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.70°C: 1210.0ms ===
+2025-11-22 11:55:56,198 - controllers.test_execution - INFO - Measurement at 25.70°C: FWHM=0.023nm, SMSR=49.45, PeakWL=975.516
+2025-11-22 11:55:56,250 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.80°C ===
+2025-11-22 11:55:56,252 - controllers.test_execution - INFO - [TIMING] Set temperature: 1.0ms
+2025-11-22 11:55:56,453 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.9ms
+2025-11-22 11:55:56,454 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:56,455 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:56,456 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:57,541 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1083.9ms
+2025-11-22 11:55:57,542 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1088.1ms
+2025-11-22 11:55:57,542 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.80°C: 1291.9ms ===
+2025-11-22 11:55:57,542 - controllers.test_execution - INFO - Measurement at 25.80°C: FWHM=0.023nm, SMSR=49.32, PeakWL=975.524      
+2025-11-22 11:55:57,542 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.90°C ===
+2025-11-22 11:55:57,593 - controllers.test_execution - INFO - [TIMING] Set temperature: 29.1ms
+2025-11-22 11:55:57,794 - controllers.test_execution - INFO - [TIMING] Delay wait: 201.1ms
+2025-11-22 11:55:57,794 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:57,794 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:57,795 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:58,234 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 438.9ms
+2025-11-22 11:55:58,235 - controllers.test_execution - INFO - [TIMING] Total measurement time: 441.5ms
+2025-11-22 11:55:58,235 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.90°C: 693.2ms ===
+2025-11-22 11:55:58,236 - controllers.test_execution - INFO - Measurement at 25.90°C: FWHM=0.021nm, SMSR=49.32, PeakWL=975.524      
+2025-11-22 11:55:58,236 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 26.00°C ===
+2025-11-22 11:55:58,287 - controllers.test_execution - INFO - [TIMING] Set temperature: 0.0ms
+2025-11-22 11:55:58,487 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.6ms
+2025-11-22 11:55:58,487 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:58,488 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:58,489 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:55:59,418 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 927.4ms
+2025-11-22 11:55:59,418 - controllers.test_execution - INFO - [TIMING] Total measurement time: 930.3ms
+2025-11-22 11:55:59,418 - controllers.test_execution - INFO - [TIMING] === Total step time at 26.00°C: 1181.5ms ===
+2025-11-22 11:55:59,418 - controllers.test_execution - INFO - Measurement at 26.00°C: FWHM=0.022nm, SMSR=49.26, PeakWL=975.526
+2025-11-22 11:55:59,437 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 26.00°C ===
+2025-11-22 11:55:59,452 - controllers.test_execution - INFO - [TIMING] Set temperature: 6.5ms
+2025-11-22 11:55:59,669 - controllers.test_execution - INFO - [TIMING] Delay wait: 201.4ms
+2025-11-22 11:55:59,669 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:55:59,669 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:55:59,672 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.4ms
+2025-11-22 11:56:00,708 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1035.9ms
+2025-11-22 11:56:00,708 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1038.8ms
+2025-11-22 11:56:00,709 - controllers.test_execution - INFO - [TIMING] === Total step time at 26.00°C: 1271.8ms ===
+2025-11-22 11:56:00,709 - controllers.test_execution - INFO - Measurement at 26.00°C: FWHM=0.019nm, SMSR=49.07, PeakWL=975.53       
+2025-11-22 11:56:00,709 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.90°C ===
+2025-11-22 11:56:00,765 - controllers.test_execution - INFO - [TIMING] Set temperature: 46.1ms
+2025-11-22 11:56:00,973 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.3ms
+2025-11-22 11:56:00,974 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:00,975 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:00,977 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 2.0ms
+2025-11-22 11:56:01,416 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 439.8ms
+2025-11-22 11:56:01,417 - controllers.test_execution - INFO - [TIMING] Total measurement time: 443.8ms
+2025-11-22 11:56:01,417 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.90°C: 708.7ms ===
+2025-11-22 11:56:01,417 - controllers.test_execution - INFO - Measurement at 25.90°C: FWHM=0.017nm, SMSR=49.23, PeakWL=975.532      
+2025-11-22 11:56:01,417 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.80°C ===
+2025-11-22 11:56:01,448 - controllers.test_execution - INFO - [TIMING] Set temperature: 30.2ms
+2025-11-22 11:56:01,655 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.7ms
+2025-11-22 11:56:01,655 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:01,656 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:01,657 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:56:02,591 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 934.0ms
+2025-11-22 11:56:02,593 - controllers.test_execution - INFO - [TIMING] Total measurement time: 937.5ms
+2025-11-22 11:56:02,593 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.80°C: 1175.1ms ===
+2025-11-22 11:56:02,593 - controllers.test_execution - INFO - Measurement at 25.80°C: FWHM=0.018nm, SMSR=48.84, PeakWL=975.532      
+2025-11-22 11:56:02,594 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.70°C ===
+2025-11-22 11:56:02,616 - controllers.test_execution - INFO - [TIMING] Set temperature: 13.5ms
+2025-11-22 11:56:02,831 - controllers.test_execution - INFO - [TIMING] Delay wait: 201.1ms
+2025-11-22 11:56:02,831 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:02,832 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:02,833 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:56:03,924 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1089.9ms
+2025-11-22 11:56:03,925 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1093.9ms
+2025-11-22 11:56:03,925 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.70°C: 1331.7ms ===
+2025-11-22 11:56:03,926 - controllers.test_execution - INFO - Measurement at 25.70°C: FWHM=0.021nm, SMSR=49.13, PeakWL=975.526
+2025-11-22 11:56:03,945 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.60°C ===
+2025-11-22 11:56:04,028 - controllers.test_execution - INFO - [TIMING] Set temperature: 6.0ms
+2025-11-22 11:56:04,236 - controllers.test_execution - INFO - [TIMING] Delay wait: 207.3ms
+2025-11-22 11:56:04,238 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:04,239 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:04,241 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 2.1ms
+2025-11-22 11:56:04,706 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 464.9ms
+2025-11-22 11:56:04,706 - controllers.test_execution - INFO - [TIMING] Total measurement time: 468.0ms
+2025-11-22 11:56:04,707 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.60°C: 761.4ms ===
+2025-11-22 11:56:04,707 - controllers.test_execution - INFO - Measurement at 25.60°C: FWHM=0.023nm, SMSR=49.16, PeakWL=975.52       
+2025-11-22 11:56:04,707 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.50°C ===
+2025-11-22 11:56:04,745 - controllers.test_execution - INFO - [TIMING] Set temperature: 18.4ms
+2025-11-22 11:56:04,960 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.9ms
+2025-11-22 11:56:04,960 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:04,960 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:04,962 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:56:05,798 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 835.7ms
+2025-11-22 11:56:05,799 - controllers.test_execution - INFO - [TIMING] Total measurement time: 838.7ms
+2025-11-22 11:56:05,800 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.50°C: 1093.5ms ===
+2025-11-22 11:56:05,800 - controllers.test_execution - INFO - Measurement at 25.50°C: FWHM=0.023nm, SMSR=47.8, PeakWL=975.52        
+2025-11-22 11:56:05,805 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.40°C ===
+2025-11-22 11:56:05,858 - controllers.test_execution - INFO - [TIMING] Set temperature: 2.5ms
+2025-11-22 11:56:06,060 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.8ms
+2025-11-22 11:56:06,061 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:06,061 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:06,063 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:56:07,148 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1084.6ms
+2025-11-22 11:56:07,148 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1086.6ms
+2025-11-22 11:56:07,148 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.40°C: 1342.5ms ===
+2025-11-22 11:56:07,148 - controllers.test_execution - INFO - Measurement at 25.40°C: FWHM=0.022nm, SMSR=48.88, PeakWL=975.514      
+2025-11-22 11:56:07,164 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.30°C ===
+2025-11-22 11:56:07,197 - controllers.test_execution - INFO - [TIMING] Set temperature: 21.5ms
+2025-11-22 11:56:07,398 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.5ms
+2025-11-22 11:56:07,399 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:07,399 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:07,400 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.9ms
+2025-11-22 11:56:08,430 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1029.5ms
+2025-11-22 11:56:08,430 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1031.4ms
+2025-11-22 11:56:08,431 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.30°C: 1267.3ms ===
+2025-11-22 11:56:08,431 - controllers.test_execution - INFO - Measurement at 25.30°C: FWHM=0.023nm, SMSR=48.98, PeakWL=975.508      
+2025-11-22 11:56:08,438 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.20°C ===
+2025-11-22 11:56:08,488 - controllers.test_execution - INFO - [TIMING] Set temperature: 23.5ms
+2025-11-22 11:56:08,689 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.7ms
+2025-11-22 11:56:08,689 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:08,690 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:08,691 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:56:09,131 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 440.2ms
+2025-11-22 11:56:09,131 - controllers.test_execution - INFO - [TIMING] Total measurement time: 442.2ms
+2025-11-22 11:56:09,132 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.20°C: 694.4ms ===
+2025-11-22 11:56:09,132 - controllers.test_execution - INFO - Measurement at 25.20°C: FWHM=0.019nm, SMSR=49.44, PeakWL=975.502
+2025-11-22 11:56:09,164 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.10°C ===
+2025-11-22 11:56:09,180 - controllers.test_execution - INFO - [TIMING] Set temperature: 14.5ms
+2025-11-22 11:56:09,387 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.9ms
+2025-11-22 11:56:09,387 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:09,388 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:09,389 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.0ms
+2025-11-22 11:56:10,319 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 929.9ms     
+2025-11-22 11:56:10,320 - controllers.test_execution - INFO - [TIMING] Total measurement time: 932.4ms
+2025-11-22 11:56:10,320 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.10°C: 1155.8ms ===
+2025-11-22 11:56:10,320 - controllers.test_execution - INFO - Measurement at 25.10°C: FWHM=0.019nm, SMSR=49.35, PeakWL=975.502      
+2025-11-22 11:56:10,339 - controllers.test_execution - INFO - [TIMING] === Starting measurement point at 25.00°C ===
+2025-11-22 11:56:10,370 - controllers.test_execution - INFO - [TIMING] Set temperature: 22.1ms
+2025-11-22 11:56:10,571 - controllers.test_execution - INFO - [TIMING] Delay wait: 200.7ms
+2025-11-22 11:56:10,571 - controllers.test_execution - INFO - [TIMING] Sweep trigger/wait: 0ms (continuous scan mode)
+2025-11-22 11:56:10,571 - controllers.test_execution - INFO - [TIMING] Delay wait before ANA_QUERY: 0ms (no delay)
+2025-11-22 11:56:10,573 - controllers.test_execution - INFO - [TIMING] Send DFB_ANALYSIS: 1.4ms
+2025-11-22 11:56:11,659 - controllers.test_execution - INFO - [TIMING] Read all analysis results (FWHM, SMSR, Peak WL): 1086.2ms    
+2025-11-22 11:56:11,660 - controllers.test_execution - INFO - [TIMING] Total measurement time: 1088.5ms
+2025-11-22 11:56:11,660 - controllers.test_execution - INFO - [TIMING] === Total step time at 25.00°C: 1321.1ms ===
+2025-11-22 11:56:11,660 - controllers.test_execution - INFO - Measurement at 25.00°C: FWHM=0.020nm, SMSR=48.86, PeakWL=975.532      
+2025-11-22 11:56:11,716 - controllers.test_execution - INFO - Laser turned off
+2025-11-22 11:56:11,717 - controllers.test_execution - INFO - Ando sweep stopped
