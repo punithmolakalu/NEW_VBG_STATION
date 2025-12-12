@@ -5,7 +5,8 @@ Settings Tab - Configure instruments and database
 import serial.tools.list_ports as port_list
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
                              QComboBox, QPushButton, QGroupBox, QCheckBox,
-                             QLineEdit, QFormLayout, QMessageBox, QDoubleSpinBox, QSpinBox)
+                             QLineEdit, QFormLayout, QMessageBox, QDoubleSpinBox, 
+                             QSpinBox, QScrollArea)
 from PyQt5.QtCore import Qt
 
 from models.settings import SettingsManager
@@ -23,6 +24,14 @@ class SettingsTab(QWidget):
     
     def init_ui(self):
         """Initialize UI"""
+        # Create scroll area for settings
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        
+        # Create main widget for scroll area
+        scroll_widget = QWidget()
         layout = QVBoxLayout()
         layout.setSpacing(15)
         
@@ -189,34 +198,6 @@ class SettingsTab(QWidget):
         camera_group.setLayout(camera_layout)
         layout.addWidget(camera_group)
         
-        # UV Cure Settings Group
-        uv_cure_group = QGroupBox("UV Cure Settings (Omnicure UV)")
-        uv_cure_layout = QFormLayout()
-        uv_cure_layout.setSpacing(10)
-        
-        self.uv_cure_enable_check = QCheckBox("Enable UV Cure")
-        uv_cure_layout.addRow("", self.uv_cure_enable_check)
-        
-        self.uv_cure_sim_check = QCheckBox("Simulation Mode")
-        uv_cure_layout.addRow("", self.uv_cure_sim_check)
-        
-        uv_cure_port_layout = QHBoxLayout()
-        self.uv_cure_port_combo = QComboBox()
-        self.uv_cure_port_combo.setMinimumWidth(200)
-        self.uv_cure_port_combo.setEditable(True)
-        self.uv_cure_port_combo.lineEdit().setPlaceholderText("Auto-detect")
-        self.refresh_uv_cure_ports()
-        uv_cure_port_layout.addWidget(self.uv_cure_port_combo)
-        
-        uv_cure_refresh_btn = QPushButton("Refresh")
-        uv_cure_refresh_btn.clicked.connect(self.refresh_uv_cure_ports)
-        uv_cure_refresh_btn.setMaximumWidth(80)
-        uv_cure_port_layout.addWidget(uv_cure_refresh_btn)
-        uv_cure_layout.addRow("Port:", uv_cure_port_layout)
-        
-        uv_cure_group.setLayout(uv_cure_layout)
-        layout.addWidget(uv_cure_group)
-        
         # Power Meter Settings Group
         power_meter_group = QGroupBox("Power Meter Settings (Gentec)")
         power_meter_layout = QFormLayout()
@@ -245,6 +226,34 @@ class SettingsTab(QWidget):
         power_meter_group.setLayout(power_meter_layout)
         layout.addWidget(power_meter_group)
         
+        # Omnicure Settings Group
+        omnicure_group = QGroupBox("Omnicure Settings (LX500)")
+        omnicure_layout = QFormLayout()
+        omnicure_layout.setSpacing(10)
+        
+        self.omnicure_enable_check = QCheckBox("Enable Omnicure")
+        omnicure_layout.addRow("", self.omnicure_enable_check)
+        
+        self.omnicure_sim_check = QCheckBox("Simulation Mode")
+        omnicure_layout.addRow("", self.omnicure_sim_check)
+        
+        omnicure_port_layout = QHBoxLayout()
+        self.omnicure_port_combo = QComboBox()
+        self.omnicure_port_combo.setMinimumWidth(200)
+        self.omnicure_port_combo.setEditable(True)
+        self.omnicure_port_combo.lineEdit().setPlaceholderText("Auto-detect")
+        self.refresh_omnicure_ports()
+        omnicure_port_layout.addWidget(self.omnicure_port_combo)
+        
+        omnicure_refresh_btn = QPushButton("Refresh")
+        omnicure_refresh_btn.clicked.connect(self.refresh_omnicure_ports)
+        omnicure_refresh_btn.setMaximumWidth(80)
+        omnicure_port_layout.addWidget(omnicure_refresh_btn)
+        omnicure_layout.addRow("COM Port:", omnicure_port_layout)
+        
+        omnicure_group.setLayout(omnicure_layout)
+        layout.addWidget(omnicure_group)
+        
         # Test Settings Group
         test_group = QGroupBox("Test Settings")
         test_layout = QFormLayout()
@@ -272,7 +281,16 @@ class SettingsTab(QWidget):
         layout.addLayout(button_layout)
         
         layout.addStretch()
-        self.setLayout(layout)
+        scroll_widget.setLayout(layout)
+        
+        # Set scroll widget
+        scroll.setWidget(scroll_widget)
+        
+        # Create outer layout for scroll area
+        outer_layout = QVBoxLayout()
+        outer_layout.setContentsMargins(0, 0, 0, 0)
+        outer_layout.addWidget(scroll)
+        self.setLayout(outer_layout)
     
     def refresh_ports(self):
         """Refresh available COM ports"""
@@ -307,19 +325,6 @@ class SettingsTab(QWidget):
             description = port.description
             self.arroyo_laser_port_combo.addItem(f"{port_name} - {description}", port_name)
     
-    def refresh_uv_cure_ports(self):
-        """Refresh UV Cure port combo"""
-        if not hasattr(self, 'uv_cure_port_combo'):
-            return
-        self.uv_cure_port_combo.clear()
-        self.uv_cure_port_combo.addItem("Auto-detect", None)
-        
-        ports = list(port_list.comports())
-        for port in ports:
-            port_name = port.device
-            description = port.description
-            self.uv_cure_port_combo.addItem(f"{port_name} - {description}", port_name)
-    
     def refresh_power_meter_ports(self):
         """Refresh Power Meter port combo"""
         if not hasattr(self, 'power_meter_port_combo'):
@@ -332,6 +337,19 @@ class SettingsTab(QWidget):
             port_name = port.device
             description = port.description
             self.power_meter_port_combo.addItem(f"{port_name} - {description}", port_name)
+    
+    def refresh_omnicure_ports(self):
+        """Refresh Omnicure port combo"""
+        if not hasattr(self, 'omnicure_port_combo'):
+            return
+        self.omnicure_port_combo.clear()
+        self.omnicure_port_combo.addItem("Auto-detect", None)
+        
+        ports = list(port_list.comports())
+        for port in ports:
+            port_name = port.device
+            description = port.description
+            self.omnicure_port_combo.addItem(f"{port_name} - {description}", port_name)
     
     def on_arroyo_mode_changed(self, mode: str):
         """Handle Arroyo mode change - show/hide appropriate port fields"""
@@ -525,16 +543,6 @@ class SettingsTab(QWidget):
         self.camera_sim_check.setChecked(getattr(settings, 'camera_simulation', True))
         # Note: camera_device_ids is now handled in camera window settings tab
         
-        # UV Cure settings
-        self.uv_cure_enable_check.setChecked(getattr(settings, 'uv_cure_enabled', False))
-        self.uv_cure_sim_check.setChecked(getattr(settings, 'uv_cure_simulation', True))
-        if getattr(settings, 'uv_cure_port', None):
-            index = self.uv_cure_port_combo.findText(settings.uv_cure_port)
-            if index >= 0:
-                self.uv_cure_port_combo.setCurrentIndex(index)
-            else:
-                self.uv_cure_port_combo.setCurrentText(settings.uv_cure_port)
-        
         # Power Meter settings
         self.power_meter_enable_check.setChecked(getattr(settings, 'power_meter_enabled', False))
         self.power_meter_sim_check.setChecked(getattr(settings, 'power_meter_simulation', True))
@@ -544,6 +552,18 @@ class SettingsTab(QWidget):
                 self.power_meter_port_combo.setCurrentIndex(index)
             else:
                 self.power_meter_port_combo.setCurrentText(settings.power_meter_port)
+        
+        # Omnicure settings
+        self.omnicure_enable_check.setChecked(getattr(settings, 'omnicure_enabled', True))
+        self.omnicure_sim_check.setChecked(getattr(settings, 'omnicure_simulation', False))
+        if getattr(settings, 'omnicure_port', None):
+            index = self.omnicure_port_combo.findData(settings.omnicure_port)
+            if index >= 0:
+                self.omnicure_port_combo.setCurrentIndex(index)
+            else:
+                self.omnicure_port_combo.setCurrentText(settings.omnicure_port)
+        else:
+            self.omnicure_port_combo.setCurrentIndex(0)  # Auto-detect
         
         # Test settings
         self.auto_center_check.setChecked(getattr(settings, 'auto_center_wavelength', True))
@@ -569,8 +589,6 @@ class SettingsTab(QWidget):
                 test_tab.arroyo_ctrl.disconnect()
             if test_tab.ando_ctrl:
                 test_tab.ando_ctrl.disconnect()
-            if hasattr(test_tab, 'omnicure_ctrl') and test_tab.omnicure_ctrl:
-                test_tab.omnicure_ctrl.disconnect()
             if test_tab.db_manager and test_tab.db_manager.is_connected():
                 test_tab.db_manager.disconnect()
             
@@ -633,18 +651,19 @@ class SettingsTab(QWidget):
             if not ando_gpib or ando_gpib == "Auto-detect":
                 ando_gpib = None
             
-            # Get UV Cure port
-            uv_cure_port_data = self.uv_cure_port_combo.currentData()
-            uv_cure_port = uv_cure_port_data if uv_cure_port_data else (
-                self.uv_cure_port_combo.currentText() if self.uv_cure_port_combo.currentText() and 
-                self.uv_cure_port_combo.currentText() != "Auto-detect" else None
-            )
             
             # Get Power Meter port
             power_meter_port_data = self.power_meter_port_combo.currentData()
             power_meter_port = power_meter_port_data if power_meter_port_data else (
                 self.power_meter_port_combo.currentText() if self.power_meter_port_combo.currentText() and 
                 self.power_meter_port_combo.currentText() != "Auto-detect" else None
+            )
+            
+            # Get Omnicure port
+            omnicure_port_data = self.omnicure_port_combo.currentData()
+            omnicure_port = omnicure_port_data if omnicure_port_data else (
+                self.omnicure_port_combo.currentText() if self.omnicure_port_combo.currentText() and 
+                self.omnicure_port_combo.currentText() != "Auto-detect" else None
             )
             
             # Camera device IDs are managed in camera window settings tab
@@ -664,12 +683,12 @@ class SettingsTab(QWidget):
                 database_name=self.db_name_edit.text().strip() or "IPSMES",
                 camera_enabled=self.camera_enable_check.isChecked(),
                 camera_simulation=self.camera_sim_check.isChecked(),
-                uv_cure_enabled=self.uv_cure_enable_check.isChecked(),
-                uv_cure_simulation=self.uv_cure_sim_check.isChecked(),
-                uv_cure_port=uv_cure_port,
                 power_meter_enabled=self.power_meter_enable_check.isChecked(),
                 power_meter_simulation=self.power_meter_sim_check.isChecked(),
                 power_meter_port=power_meter_port,
+                omnicure_enabled=self.omnicure_enable_check.isChecked(),
+                omnicure_simulation=self.omnicure_sim_check.isChecked(),
+                omnicure_port=omnicure_port,
                 auto_center_wavelength=self.auto_center_check.isChecked()
             )
             return True

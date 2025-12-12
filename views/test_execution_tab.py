@@ -223,6 +223,14 @@ class TestExecutionTab(QWidget):
         current_layout.addWidget(self.current_minus_50_btn)
         manual_layout.addLayout(current_layout)
         
+        # TEC and Laser Enable with UV Cure box on the right
+        # Create a container layout for TEC and Laser rows with UV Cure box
+        tec_laser_uv_container = QHBoxLayout()
+        
+        # Left side: TEC and Laser in horizontal layout (same row)
+        tec_laser_row = QHBoxLayout()
+        tec_laser_row.setSpacing(20)  # Space between TEC and Laser
+        
         # TEC Enable/Disable
         tec_enable_layout = QHBoxLayout()
         tec_enable_layout.addWidget(QLabel("TEC:"))
@@ -237,10 +245,9 @@ class TestExecutionTab(QWidget):
         self._update_tec_indicator(False)  # Initialize as OFF
         self.tec_indicator.setFixedSize(60, 60)  # Reduced size (60x60px)
         tec_enable_layout.addWidget(self.tec_indicator)
-        tec_enable_layout.addStretch()
-        manual_layout.addLayout(tec_enable_layout)
+        tec_laser_row.addLayout(tec_enable_layout)
         
-        # Laser Enable/Disable
+        # Laser Enable/Disable (moved to same row as TEC with spacing)
         laser_enable_layout = QHBoxLayout()
         laser_enable_layout.addWidget(QLabel("Laser:"))
         self.laser_enable_btn = QPushButton("Enable Laser")
@@ -254,10 +261,58 @@ class TestExecutionTab(QWidget):
         self._update_laser_indicator(False)  # Initialize as OFF
         self.laser_indicator.setFixedSize(60, 60)  # Reduced size (60x60px)
         laser_enable_layout.addWidget(self.laser_indicator)
-        laser_enable_layout.addStretch()
-        manual_layout.addLayout(laser_enable_layout)
+        tec_laser_row.addLayout(laser_enable_layout)
         
-        # Max Settings
+        tec_laser_row.addStretch()
+        
+        # Add TEC/Laser row to container
+        tec_laser_uv_container.addLayout(tec_laser_row)
+        tec_laser_uv_container.addStretch()
+        
+        # Camera Window button before UV Cure box
+        self.camera_window_btn = QPushButton("Camera Window")
+        self.camera_window_btn.clicked.connect(self.open_camera_window)
+        tec_laser_uv_container.addWidget(self.camera_window_btn)
+        
+        # Add spacing between Camera Window and UV Cure box
+        tec_laser_uv_container.addSpacing(20)
+        
+        # Right side: UV Cure box
+        uv_cure_group = QGroupBox("UV Cure")
+        uv_cure_layout = QVBoxLayout()
+        uv_cure_layout.setSpacing(5)
+        uv_cure_layout.setContentsMargins(10, 10, 10, 10)
+        
+        # First row: First Cure and Second Cure buttons
+        first_row = QHBoxLayout()
+        first_row.setSpacing(5)
+        self.uv_first_cure_btn = QPushButton("First Cure")
+        self.uv_first_cure_btn.setStyleSheet("background-color: #6b7280; color: white; font-weight: bold; padding: 8px;")
+        self.uv_first_cure_btn.clicked.connect(self.on_uv_first_cure)
+        first_row.addWidget(self.uv_first_cure_btn)
+        
+        self.uv_second_cure_btn = QPushButton("Second Cure")
+        self.uv_second_cure_btn.setStyleSheet("background-color: #6b7280; color: white; font-weight: bold; padding: 8px;")
+        self.uv_second_cure_btn.clicked.connect(self.on_uv_second_cure)
+        first_row.addWidget(self.uv_second_cure_btn)
+        uv_cure_layout.addLayout(first_row)
+        
+        # Second row: Stop button
+        second_row = QHBoxLayout()
+        second_row.setSpacing(5)
+        self.uv_stop_btn = QPushButton("STOP CURE")
+        self.uv_stop_btn.setStyleSheet("background-color: #6b7280; color: white; font-weight: bold; padding: 8px;")
+        self.uv_stop_btn.clicked.connect(self.on_uv_stop_cure)
+        second_row.addWidget(self.uv_stop_btn)
+        uv_cure_layout.addLayout(second_row)
+        
+        uv_cure_group.setLayout(uv_cure_layout)
+        uv_cure_group.setFixedWidth(250)  # Fixed width for the UV Cure box
+        tec_laser_uv_container.addWidget(uv_cure_group)
+        
+        manual_layout.addLayout(tec_laser_uv_container)
+        
+        # Max Settings (moved to where Laser row was)
         max_settings_layout = QHBoxLayout()
         max_settings_layout.addWidget(QLabel("Max Temp:"))
         self.max_temp_spin = QDoubleSpinBox()
@@ -279,14 +334,32 @@ class TestExecutionTab(QWidget):
         max_settings_layout.addStretch()
         manual_layout.addLayout(max_settings_layout)
         
-        # Instrument Status
+        # Instrument Status - evenly distributed across full row width
         status_layout = QHBoxLayout()
+        status_layout.setSpacing(10)  # Spacing between items
+        
         self.temp_label = QLabel("TEC Temp: --")
+        status_layout.addWidget(self.temp_label, 1)  # Stretch factor 1
+        
         self.current_label = QLabel("Laser Current: --")
+        status_layout.addWidget(self.current_label, 1)  # Stretch factor 1
+        
         self.power_label = QLabel("Laser Power: --")
-        status_layout.addWidget(self.temp_label)
-        status_layout.addWidget(self.current_label)
-        status_layout.addWidget(self.power_label)
+        status_layout.addWidget(self.power_label, 1)  # Stretch factor 1
+        
+        # Power meter display
+        power_meter_container = QHBoxLayout()
+        power_meter_container.setSpacing(5)
+        power_meter_label = QLabel("Power:")
+        power_meter_container.addWidget(power_meter_label)
+        self.power_display = QLabel("--- mW")
+        self.power_display.setStyleSheet("font-size: 14px; font-weight: bold; padding: 5px;")
+        power_meter_container.addWidget(self.power_display)
+        
+        # Create a widget to hold the power meter container
+        power_meter_widget = QWidget()
+        power_meter_widget.setLayout(power_meter_container)
+        status_layout.addWidget(power_meter_widget, 1)  # Stretch factor 1
         manual_layout.addLayout(status_layout)
         
         # Ando Control Toggle
@@ -299,9 +372,16 @@ class TestExecutionTab(QWidget):
         manual_group.setLayout(manual_layout)
         main_layout.addWidget(manual_group)
         
-        # Metadata and Recipe Selection
+        # Container for Start NEW VBG, RUN/STOP rows and Status Log
+        control_exec_log_container = QHBoxLayout()
+        
+        # Left side: Vertical container for both rows
+        left_side = QVBoxLayout()
+        left_side.setSpacing(10)
+        
+        # Metadata and Recipe Selection (Start NEW VBG row)
         control_layout = QHBoxLayout()
-        self.start_button = QPushButton("Start NEW VBG")
+        self.start_button = QPushButton("Start NEW VBG in Station")
         self.start_button.clicked.connect(self.start_new_vbg)
         control_layout.addWidget(self.start_button)
         
@@ -316,9 +396,9 @@ class TestExecutionTab(QWidget):
         control_layout.addWidget(self.browse_recipe_btn)
         
         control_layout.addStretch()
-        main_layout.addLayout(control_layout)
+        left_side.addLayout(control_layout)
         
-        # Test Execution Controls
+        # Test Execution Controls (RUN/STOP row)
         exec_layout = QHBoxLayout()
         self.run_button = QPushButton("RUN")
         self.run_button.setObjectName("run_button")
@@ -335,47 +415,39 @@ class TestExecutionTab(QWidget):
         self.progress_bar = QProgressBar()
         self.progress_bar.setRange(0, 100)
         exec_layout.addWidget(self.progress_bar)
-        main_layout.addLayout(exec_layout)
+        left_side.addLayout(exec_layout)
         
-        # Additional Instrument Controls
-        instrument_layout = QHBoxLayout()
+        # Add left side to container
+        control_exec_log_container.addLayout(left_side)
         
-        # Camera Window Button
-        self.camera_window_btn = QPushButton("Camera Window")
-        self.camera_window_btn.clicked.connect(self.open_camera_window)
-        instrument_layout.addWidget(self.camera_window_btn)
+        # Add spacing between controls and Status Log
+        control_exec_log_container.addSpacing(20)
         
-        # UV Cure Button (placeholder, disabled)
-        self.uv_cure_btn = QPushButton("UV Cure")
-        self.uv_cure_btn.setEnabled(False)  # Disabled for now
-        self.uv_cure_btn.setStyleSheet("background-color: #666666; color: white;")
-        instrument_layout.addWidget(self.uv_cure_btn)
-        
-        instrument_layout.addStretch()
-        
-        # Power Meter Display
-        power_layout = QHBoxLayout()
-        power_layout.addWidget(QLabel("Power:"))
-        self.power_display = QLabel("--- mW")
-        self.power_display.setStyleSheet("font-size: 14px; font-weight: bold; padding: 5px;")
-        power_layout.addWidget(self.power_display)
-        instrument_layout.addLayout(power_layout)
-        
-        main_layout.addLayout(instrument_layout)
-        
-        # Status Log
+        # Right side: Status Log (spans both rows)
         log_group = QGroupBox("Status Log")
         log_layout = QVBoxLayout()
         self.status_log = QTextEdit()
         self.status_log.setReadOnly(True)
-        self.status_log.setMaximumHeight(100)
+        # Remove maximum height constraint so it can span both rows
         log_layout.addWidget(self.status_log)
         log_group.setLayout(log_layout)
-        main_layout.addWidget(log_group)
+        log_group.setMinimumWidth(400)  # Set minimum width for Status Log
+        control_exec_log_container.addWidget(log_group)
+        
+        main_layout.addLayout(control_exec_log_container)
+        
+        # Additional Instrument Controls
+        instrument_layout = QHBoxLayout()
+        
+        instrument_layout.addStretch()
+        
+        main_layout.addLayout(instrument_layout)
         
         # Plotting Area
         plot_group = QGroupBox("FWHM vs Temperature")
         plot_layout = QVBoxLayout()
+        plot_layout.setContentsMargins(5, 5, 5, 5)
+        plot_layout.setSpacing(0)  # Remove spacing between rows
         self.plot_widget = PlotWidget()
         plot_layout.addWidget(self.plot_widget)
         plot_group.setLayout(plot_layout)
@@ -437,23 +509,24 @@ class TestExecutionTab(QWidget):
         else:
             self.log_status("Ando OSA not connected - manual mode available")
         
-        # Connect Omnicure (if enabled)
-        if settings.uv_cure_enabled:
-            self.omnicure_ctrl = OmnicureController(
-                simulation_mode=settings.uv_cure_simulation,
-                port=settings.uv_cure_port if settings.uv_cure_port else None
-            )
-            if self.omnicure_ctrl.connect():
-                mode_str = "Simulation" if settings.uv_cure_simulation else "Hardware"
-                self.log_status(f"Connected to Omnicure LX500 ({mode_str})")
-            else:
-                self.log_status("Omnicure LX500 not connected - manual mode available")
-        else:
-            self.omnicure_ctrl = None
-            self.log_status("Omnicure UV cure disabled")
-        
         # Update main window status bar after connections
         self._update_main_window_status()
+        
+        # Connect Omnicure
+        if getattr(settings, 'omnicure_enabled', True):
+            self.omnicure_ctrl = OmnicureController(
+                simulation_mode=getattr(settings, 'omnicure_simulation', False),
+                port=getattr(settings, 'omnicure_port', None) if getattr(settings, 'omnicure_port', None) else None
+            )
+            if self.omnicure_ctrl.connect():
+                mode_str = "Simulation" if getattr(settings, 'omnicure_simulation', False) else "Hardware"
+                port_str = getattr(settings, 'omnicure_port', 'Auto') or 'Auto'
+                self.log_status(f"Connected to Omnicure ({mode_str}) on {port_str}")
+            else:
+                self.log_status("Omnicure not connected")
+        else:
+            self.omnicure_ctrl = None
+            self.log_status("Omnicure disabled")
         
         # Connect Database
         if settings.database_enabled:
@@ -474,6 +547,11 @@ class TestExecutionTab(QWidget):
                 self.db_manager.disconnect()
             self.db_manager = None
             self.log_status("Database logging disabled")
+        
+        # Update Omnicure control tab if available
+        if self.omnicure_ctrl and self.main_window_ref:
+            if hasattr(self.main_window_ref, 'omnicure_control_tab'):
+                self.main_window_ref.omnicure_control_tab.set_omnicure_controller(self.omnicure_ctrl)
     
     def refresh_recipes(self):
         """Refresh recipe list from config.ini path"""
@@ -880,6 +958,61 @@ class TestExecutionTab(QWidget):
             else:
                 self.log_status("Laser disabled")
     
+    def on_uv_first_cure(self):
+        """Handle UV First Cure button click - triggers Omnicure First Cure"""
+        if not self.main_window_ref:
+            QMessageBox.warning(self, "Warning", "Main window reference not available")
+            return
+        
+        if not hasattr(self.main_window_ref, 'omnicure_control_tab'):
+            QMessageBox.warning(self, "Warning", "Omnicure control tab not available")
+            return
+        
+        omnicure_tab = self.main_window_ref.omnicure_control_tab
+        
+        # Check if Omnicure is connected
+        if not omnicure_tab.omnicure_controller or not omnicure_tab.omnicure_controller.connected:
+            QMessageBox.warning(self, "Warning", "Omnicure not connected. Please connect from Settings tab.")
+            return
+        
+        # Trigger First Cure in Omnicure tab
+        omnicure_tab.start_first()
+    
+    def on_uv_second_cure(self):
+        """Handle UV Second Cure button click - triggers Omnicure Second Cure"""
+        if not self.main_window_ref:
+            QMessageBox.warning(self, "Warning", "Main window reference not available")
+            return
+        
+        if not hasattr(self.main_window_ref, 'omnicure_control_tab'):
+            QMessageBox.warning(self, "Warning", "Omnicure control tab not available")
+            return
+        
+        omnicure_tab = self.main_window_ref.omnicure_control_tab
+        
+        # Check if Omnicure is connected
+        if not omnicure_tab.omnicure_controller or not omnicure_tab.omnicure_controller.connected:
+            QMessageBox.warning(self, "Warning", "Omnicure not connected. Please connect from Settings tab.")
+            return
+        
+        # Trigger Second Cure in Omnicure tab
+        omnicure_tab.start_second()
+    
+    def on_uv_stop_cure(self):
+        """Handle UV Stop Cure button click - triggers Omnicure Stop"""
+        if not self.main_window_ref:
+            QMessageBox.warning(self, "Warning", "Main window reference not available")
+            return
+        
+        if not hasattr(self.main_window_ref, 'omnicure_control_tab'):
+            QMessageBox.warning(self, "Warning", "Omnicure control tab not available")
+            return
+        
+        omnicure_tab = self.main_window_ref.omnicure_control_tab
+        
+        # Trigger Stop Cure in Omnicure tab
+        omnicure_tab.stop_cure()
+    
     def on_max_temp_changed(self, value):
         """Handle max temperature limit change"""
         if self.arroyo_ctrl and self.arroyo_ctrl.connected:
@@ -1135,12 +1268,22 @@ class TestExecutionTab(QWidget):
     def open_camera_window(self):
         """Open camera window"""
         from views.camera_window import CameraWindow
-        if self.camera_window is None or not self.camera_window.isVisible():
-            self.camera_window = CameraWindow(self)
-            self.camera_window.show()
-        else:
-            self.camera_window.raise_()
-            self.camera_window.activateWindow()
+        try:
+            if self.camera_window is None or not self.camera_window.isVisible():
+                self.camera_window = CameraWindow(self)
+                self.camera_window.show()
+                self.camera_window.raise_()
+                self.camera_window.activateWindow()
+                # Ensure window is on top and visible
+                self.camera_window.setWindowState(self.camera_window.windowState() & ~Qt.WindowMinimized | Qt.WindowActive)
+            else:
+                self.camera_window.raise_()
+                self.camera_window.activateWindow()
+                self.camera_window.setWindowState(self.camera_window.windowState() & ~Qt.WindowMinimized | Qt.WindowActive)
+        except Exception as e:
+            QMessageBox.critical(self, "Camera Window Error", f"Failed to open camera window:\n{str(e)}")
+            import traceback
+            traceback.print_exc()
     
     def closeEvent(self, event):
         """Cleanup on close"""

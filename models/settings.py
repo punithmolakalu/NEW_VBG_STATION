@@ -42,15 +42,16 @@ class Settings:
     camera_simulation: bool = True
     camera_device_ids: str = "0,1,2"  # Comma-separated list of camera device IDs to show (e.g., "0,1,2")
     
-    # UV Cure settings (Omnicure UV)
-    uv_cure_enabled: bool = False
-    uv_cure_simulation: bool = True
-    uv_cure_port: Optional[str] = None  # Serial port for UV cure device
     
     # Power Meter settings (Gentec)
     power_meter_enabled: bool = False
     power_meter_simulation: bool = True
     power_meter_port: Optional[str] = None  # Serial port or GPIB address for power meter
+    
+    # Omnicure settings
+    omnicure_enabled: bool = True
+    omnicure_simulation: bool = False
+    omnicure_port: Optional[str] = None  # COM port for Omnicure (e.g., "COM3")
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary"""
@@ -186,17 +187,17 @@ class SettingsManager:
                 self.settings.camera_simulation = config.getboolean('Camera', 'simulation', fallback=True)
                 self.settings.camera_device_ids = config.get('Camera', 'device_ids', fallback='0,1,2')
                 
-                # UV Cure section
-                self.settings.uv_cure_enabled = config.getboolean('UVCure', 'enabled', fallback=False)
-                self.settings.uv_cure_simulation = config.getboolean('UVCure', 'simulation', fallback=True)
-                uv_cure_port_val = config.get('UVCure', 'port', fallback='')
-                self.settings.uv_cure_port = uv_cure_port_val if uv_cure_port_val else None
-                
                 # Power Meter section
                 self.settings.power_meter_enabled = config.getboolean('PowerMeter', 'enabled', fallback=False)
                 self.settings.power_meter_simulation = config.getboolean('PowerMeter', 'simulation', fallback=True)
                 power_meter_port_val = config.get('PowerMeter', 'port', fallback='')
                 self.settings.power_meter_port = power_meter_port_val if power_meter_port_val else None
+                
+                # Omnicure section
+                self.settings.omnicure_enabled = config.getboolean('OMNICURE', 'enabled', fallback=True)
+                self.settings.omnicure_simulation = config.getboolean('OMNICURE', 'simulation', fallback=False)
+                omnicure_port_val = config.get('OMNICURE', 'com_port', fallback='')
+                self.settings.omnicure_port = omnicure_port_val if omnicure_port_val else None
                 
             except Exception as e:
                 print(f"Error loading config.ini: {e}")
@@ -254,18 +255,19 @@ class SettingsManager:
             'device_ids': self.settings.camera_device_ids
         }
         
-        # UV Cure section
-        config['UVCure'] = {
-            'enabled': str(self.settings.uv_cure_enabled),
-            'simulation': str(self.settings.uv_cure_simulation),
-            'port': self.settings.uv_cure_port or ''
-        }
-        
         # Power Meter section
         config['PowerMeter'] = {
             'enabled': str(self.settings.power_meter_enabled),
             'simulation': str(self.settings.power_meter_simulation),
             'port': self.settings.power_meter_port or ''
+        }
+        
+        # Omnicure section
+        config['OMNICURE'] = {
+            'enabled': str(self.settings.omnicure_enabled),
+            'simulation': str(self.settings.omnicure_simulation),
+            'com_port': self.settings.omnicure_port or '',
+            'auto_connect': 'true'  # Default to auto-connect
         }
         
         try:
@@ -320,18 +322,19 @@ class SettingsManager:
             'device_ids': self.settings.camera_device_ids
         }
         
-        # UV Cure section
-        config['UVCure'] = {
-            'enabled': str(self.settings.uv_cure_enabled),
-            'simulation': str(self.settings.uv_cure_simulation),
-            'port': self.settings.uv_cure_port or ''
-        }
-        
         # Power Meter section
         config['PowerMeter'] = {
             'enabled': str(self.settings.power_meter_enabled),
             'simulation': str(self.settings.power_meter_simulation),
             'port': self.settings.power_meter_port or ''
+        }
+        
+        # Omnicure section
+        config['OMNICURE'] = {
+            'enabled': str(self.settings.omnicure_enabled),
+            'simulation': str(self.settings.omnicure_simulation),
+            'com_port': self.settings.omnicure_port or '',
+            'auto_connect': 'true'  # Default to auto-connect
         }
         
         try:

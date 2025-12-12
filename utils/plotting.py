@@ -33,44 +33,52 @@ class PlotWidget(QWidget):
             'ytick.color': 'white',
             'text.color': 'white',
             'grid.color': 'gray',
-            'grid.alpha': 0.3
+            'grid.alpha': 0.3,
+            'axes.labelsize': 12,
+            'axes.titlesize': 12,
+            'xtick.labelsize': 10,
+            'ytick.labelsize': 10
         })
         
-        self.figure = Figure(figsize=(8, 6), facecolor='#2d2d2d')
+        self.figure = Figure(figsize=(8, 5), facecolor='#2d2d2d')  # Decreased height to 5
+        # Adjust subplot parameters to ensure x-axis label and title are visible
+        self.figure.subplots_adjust(bottom=0.15, top=0.90, left=0.1, right=0.95)
         self.canvas = FigureCanvas(self.figure)
         
         # Add navigation toolbar with zoom, pan, and other tools
         self.toolbar = NavigationToolbar(self.canvas, self)
         
-        # Add checkboxes to show/hide plots
-        controls_layout = QHBoxLayout()
-        controls_layout.setContentsMargins(5, 5, 5, 5)
+        # Create toolbar row with checkboxes on the right
+        toolbar_row = QHBoxLayout()
+        toolbar_row.setContentsMargins(5, 2, 5, 2)  # Reduced vertical margins
+        toolbar_row.setSpacing(5)  # Minimal spacing
+        toolbar_row.addWidget(self.toolbar)
+        toolbar_row.addStretch()
         
+        # Add checkboxes to show/hide plots on the right side
         self.show_fwhm_checkbox = QCheckBox("Show FWHM")
         self.show_fwhm_checkbox.setChecked(True)
         self.show_fwhm_checkbox.setStyleSheet("color: #4ecdc4;")
         self.show_fwhm_checkbox.stateChanged.connect(self._on_visibility_changed)
-        controls_layout.addWidget(self.show_fwhm_checkbox)
+        toolbar_row.addWidget(self.show_fwhm_checkbox)
         
         self.show_smsr_checkbox = QCheckBox("Show SMSR")
         self.show_smsr_checkbox.setChecked(True)
         self.show_smsr_checkbox.setStyleSheet("color: #ffd93d;")
         self.show_smsr_checkbox.stateChanged.connect(self._on_visibility_changed)
-        controls_layout.addWidget(self.show_smsr_checkbox)
+        toolbar_row.addWidget(self.show_smsr_checkbox)
         
         self.show_peak_wl_checkbox = QCheckBox("Show Peak WL")
         self.show_peak_wl_checkbox.setChecked(True)
         self.show_peak_wl_checkbox.setStyleSheet("color: #ff6b9d;")
         self.show_peak_wl_checkbox.stateChanged.connect(self._on_visibility_changed)
-        controls_layout.addWidget(self.show_peak_wl_checkbox)
-        
-        controls_layout.addStretch()
+        toolbar_row.addWidget(self.show_peak_wl_checkbox)
         
         layout = QVBoxLayout()
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.addLayout(controls_layout)
-        layout.addWidget(self.toolbar)
-        layout.addWidget(self.canvas)
+        layout.setSpacing(0)  # Remove spacing between rows
+        layout.addLayout(toolbar_row)
+        layout.addWidget(self.canvas, 1)  # Give canvas stretch factor to maximize height
         self.setLayout(layout)
         
         # Store plot line references for visibility control
@@ -82,12 +90,12 @@ class PlotWidget(QWidget):
         self.peak_wl_scatter = None
         
         self.ax = self.figure.add_subplot(111, facecolor='#2d2d2d')
-        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11)
-        self.ax.set_ylabel('FWHM (nm)', color='white', fontsize=11)
-        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=12, fontweight='bold')
+        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11, fontweight='bold', labelpad=10)
+        self.ax.set_ylabel('FWHM (nm)', color='white', fontsize=11, fontweight='bold')
+        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=11, fontweight='bold', pad=10)
         self.ax.grid(True, alpha=0.3, color='gray', linestyle='--')
-        self.ax.tick_params(colors='white', axis='y', labelcolor='#4ecdc4')
-        self.ax.tick_params(colors='white', axis='x')
+        self.ax.tick_params(colors='white', axis='y', labelcolor='#4ecdc4', labelsize=10)
+        self.ax.tick_params(colors='white', axis='x', labelsize=10)
         self.ax.spines['bottom'].set_color('white')
         self.ax.spines['top'].set_color('white')
         self.ax.spines['right'].set_color('white')
@@ -210,13 +218,16 @@ class PlotWidget(QWidget):
         self.ax2.clear()
         self.ax3.clear()
         
+        # Ensure figure has proper margins for x-axis label visibility
+        self.figure.subplots_adjust(bottom=0.15, top=0.90, left=0.1, right=0.95)
+        
         # Reconfigure axes
         self.ax.set_facecolor('#2d2d2d')
-        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11)
+        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11, fontweight='bold', labelpad=10)
         self.ax.set_ylabel('FWHM (nm)', color='#4ecdc4', fontsize=11)
-        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=12, fontweight='bold')
+        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=11, fontweight='bold', pad=10)
         self.ax.grid(True, alpha=0.3, color='gray', linestyle='--')
-        self.ax.tick_params(colors='white', axis='x')
+        self.ax.tick_params(colors='white', axis='x', labelsize=10)
         self.ax.tick_params(colors='#4ecdc4', axis='y', labelcolor='#4ecdc4')
         self.ax.spines['bottom'].set_color('white')
         self.ax.spines['top'].set_color('white')
@@ -407,14 +418,17 @@ class PlotWidget(QWidget):
         self.ax2.clear()
         self.ax3.clear()
         
+        # Ensure figure has proper margins for x-axis label visibility
+        self.figure.subplots_adjust(bottom=0.15, top=0.90, left=0.1, right=0.95)
+        
         # Reconfigure axes (same as in update_plot)
         self.ax.set_facecolor('#2d2d2d')
-        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11)
-        self.ax.set_ylabel('FWHM (nm)', color='#4ecdc4', fontsize=11)
-        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=12, fontweight='bold')
+        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11, fontweight='bold', labelpad=10)
+        self.ax.set_ylabel('FWHM (nm)', color='#4ecdc4', fontsize=12, fontweight='bold')
+        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=11, fontweight='bold', pad=10)
         self.ax.grid(True, alpha=0.3, color='gray', linestyle='--')
-        self.ax.tick_params(colors='white', axis='x')
-        self.ax.tick_params(colors='#4ecdc4', axis='y', labelcolor='#4ecdc4')
+        self.ax.tick_params(colors='white', axis='x', labelsize=10)
+        self.ax.tick_params(colors='#4ecdc4', axis='y', labelcolor='#4ecdc4', labelsize=10)
         self.ax.spines['bottom'].set_color('white')
         self.ax.spines['top'].set_color('white')
         self.ax.spines['right'].set_color('white')
@@ -604,11 +618,11 @@ class PlotWidget(QWidget):
         
         # Reconfigure axes
         self.ax.set_facecolor('#2d2d2d')
-        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11)
+        self.ax.set_xlabel('Temperature (°C)', color='white', fontsize=11, fontweight='bold', labelpad=10)
         self.ax.set_ylabel('FWHM (nm)', color='#4ecdc4', fontsize=11)
-        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=12, fontweight='bold')
+        self.ax.set_title('FWHM, SMSR & Peak WL vs Temperature', color='white', fontsize=11, fontweight='bold', pad=10)
         self.ax.grid(True, alpha=0.3, color='gray', linestyle='--')
-        self.ax.tick_params(colors='white', axis='x')
+        self.ax.tick_params(colors='white', axis='x', labelsize=10)
         self.ax.tick_params(colors='#4ecdc4', axis='y', labelcolor='#4ecdc4')
         self.ax.spines['bottom'].set_color('white')
         self.ax.spines['top'].set_color('white')

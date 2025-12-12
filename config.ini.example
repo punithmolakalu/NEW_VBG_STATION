@@ -45,3 +45,48 @@ default_recipe =
 # Auto-center wavelength before test
 auto_center_wavelength = True
 
+[Camera]
+# Enable camera functionality
+enabled = True
+
+# Simulation mode (for testing without camera hardware)
+simulation = False
+
+# Camera device IDs (comma-separated list, e.g., "0,1,2")
+device_ids = 0,1,2
+
+[PowerMeter]
+# Enable Power Meter (Gentec) functionality
+enabled = False
+
+# Simulation mode (for testing without hardware)
+simulation = False
+
+# Serial port or GPIB address for Power Meter
+# Leave empty for auto-detect
+port = 
+
+[OMNICURE]
+# Enable Omnicure functionality
+enabled = True
+
+# Simulation mode (for testing without hardware)
+simulation = False
+
+# COM port for Omnicure (e.g., COM3)
+com_port = COM3
+
+# Auto-connect on startup
+auto_connect = true
+
+[cameras]
+# Camera indices for each slot (-1 = no camera assigned)
+cam_1 = -1
+cam_2 = -1
+cam_3 = -1
+
+[rotations]
+# Rotation settings for each camera (0, 90, 180, 270 degrees)
+cam_1 = 0
+cam_2 = 0
+cam_3 = 0

@@ -25,7 +25,7 @@ class MetadataDialog(QDialog):
         
         # Station Name
         self.station_combo = QComboBox()
-        self.station_combo.addItems(["VBG Station 1", "VBG Station 2"])
+        self.station_combo.addItems(["VBG Station 1", "VBG Station 2", "VBG Station 3"])
         form_layout.addRow("Station:", self.station_combo)
         
         # Operator Name

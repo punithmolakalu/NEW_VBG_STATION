@@ -10,7 +10,7 @@ from views.test_execution_tab import TestExecutionTab
 from views.recipe_creator_tab import RecipeCreatorTab
 from views.settings_tab import SettingsTab
 from views.ando_control_tab import AndoControlTab
-from views.omnicure_tab import OmnicureTab
+from views.omnicure_control_tab import OmnicureControlTab
 
 
 class MainWindow(QMainWindow):
@@ -73,18 +73,18 @@ class MainWindow(QMainWindow):
         self.ando_control_tab = AndoControlTab()
         self.tab_widget.addTab(self.ando_control_tab, "Ando Control")
         
-        # Omnicure Tab
-        self.omnicure_tab = OmnicureTab()
-        self.tab_widget.addTab(self.omnicure_tab, "Omnicure")
+        # Omnicure Control Tab
+        self.omnicure_control_tab = OmnicureControlTab()
+        self.tab_widget.addTab(self.omnicure_control_tab, "Omnicure Control")
         
         self.setCentralWidget(self.tab_widget)
         
         # Update Ando control tab when instruments connect
         self.test_execution_tab.ando_controller_ready.connect(self.on_ando_controller_ready)
         
-        # Update Omnicure tab when controller is available
+        # Update Omnicure control tab when controller is available
         from PyQt5.QtCore import QTimer
-        QTimer.singleShot(1000, self.update_omnicure_tab)  # Update after 1 second
+        QTimer.singleShot(1000, self.update_omnicure_control_tab)  # Update after 1 second
         
         # Update status bar after instruments connect
         # Use a timer to update status after a short delay to ensure connections are established
@@ -96,10 +96,12 @@ class MainWindow(QMainWindow):
         self.ando_control_tab.set_ando_controller(controller)
         self.update_connection_status()  # Update status when Ando connects
     
-    def update_omnicure_tab(self):
-        """Update Omnicure tab with controller reference"""
+    def update_omnicure_control_tab(self):
+        """Update Omnicure control tab with controller reference"""
         if hasattr(self.test_execution_tab, 'omnicure_ctrl') and self.test_execution_tab.omnicure_ctrl:
-            self.omnicure_tab.set_omnicure_controller(self.test_execution_tab.omnicure_ctrl)
+            self.omnicure_control_tab.set_omnicure_controller(self.test_execution_tab.omnicure_ctrl)
+        # Update status bar after updating omnicure tab
+        self.update_connection_status()
     
     def init_status_bar(self):
         """Initialize status bar"""
@@ -108,6 +110,8 @@ class MainWindow(QMainWindow):
         
         # Add status labels
         self.connection_status_label = QLabel("Instruments: Checking...")
+        self.connection_status_label.setWordWrap(False)  # Don't wrap, let it scroll horizontally if needed
+        self.connection_status_label.setMinimumWidth(600)  # Minimum width to show more text
         self.status_bar.addWidget(self.connection_status_label)
         
         # Add Arroyo communication toggle button
@@ -185,8 +189,12 @@ class MainWindow(QMainWindow):
         """Update connection status in status bar"""
         arroyo_connected = False
         ando_connected = False
+        power_meter_connected = False
+        camera_enabled = False
+        
         arroyo_mode = ""
         ando_mode = ""
+        power_meter_mode = ""
         
         # Check Arroyo connection
         if hasattr(self.test_execution_tab, 'arroyo_ctrl') and self.test_execution_tab.arroyo_ctrl:
@@ -200,6 +208,32 @@ class MainWindow(QMainWindow):
             if ando_connected:
                 ando_mode = " (Simulation)" if self.test_execution_tab.ando_ctrl.simulation_mode else " (Hardware)"
         
+        # Check Power Meter connection
+        if hasattr(self.test_execution_tab, 'power_meter_ctrl') and self.test_execution_tab.power_meter_ctrl:
+            power_meter_connected = self.test_execution_tab.power_meter_ctrl.connected
+            if power_meter_connected:
+                sim_mode = getattr(self.test_execution_tab.power_meter_ctrl, 'simulation_mode', False)
+                power_meter_mode = " (Simulation)" if sim_mode else " (Hardware)"
+        
+        # Check Camera status
+        if hasattr(self.test_execution_tab, 'camera_window') and self.test_execution_tab.camera_window:
+            camera_enabled = self.test_execution_tab.camera_window.isVisible()
+        else:
+            # Check settings for camera enabled status
+            from models.settings import SettingsManager
+            settings_manager = SettingsManager()
+            settings = settings_manager.get_settings()
+            camera_enabled = getattr(settings, 'camera_enabled', False)
+        
+        # Check Omnicure connection
+        omnicure_connected = False
+        omnicure_mode = ""
+        if hasattr(self.test_execution_tab, 'omnicure_ctrl') and self.test_execution_tab.omnicure_ctrl:
+            omnicure_connected = self.test_execution_tab.omnicure_ctrl.connected
+            if omnicure_connected:
+                sim_mode = getattr(self.test_execution_tab.omnicure_ctrl, 'simulation_mode', False)
+                omnicure_mode = " (Simulation)" if sim_mode else " (Hardware)"
+        
         # Update status text
         status_parts = []
         if arroyo_connected:
@@ -212,12 +246,36 @@ class MainWindow(QMainWindow):
         else:
             status_parts.append("Ando: Not Connected")
         
+        if power_meter_connected:
+            status_parts.append(f"Power Meter{power_meter_mode}")
+        else:
+            status_parts.append("Power Meter: Not Connected")
+        
+        if omnicure_connected:
+            status_parts.append(f"Omnicure{omnicure_mode}")
+        else:
+            status_parts.append("Omnicure: Not Connected")
+        
+        if camera_enabled:
+            status_parts.append("Camera: Enabled")
+        else:
+            status_parts.append("Camera: Disabled")
+        
         status_text = " | ".join(status_parts)
         self.connection_status_label.setText(f"Instruments: {status_text}")
         
         # Update simulation mode label
-        if arroyo_connected and self.test_execution_tab.arroyo_ctrl.simulation_mode or \
-           ando_connected and self.test_execution_tab.ando_ctrl.simulation_mode:
+        sim_mode = False
+        if arroyo_connected and self.test_execution_tab.arroyo_ctrl.simulation_mode:
+            sim_mode = True
+        if ando_connected and self.test_execution_tab.ando_ctrl.simulation_mode:
+            sim_mode = True
+        if power_meter_connected and self.test_execution_tab.power_meter_ctrl.simulation_mode:
+            sim_mode = True
+        if omnicure_connected and hasattr(self.test_execution_tab.omnicure_ctrl, 'simulation_mode') and self.test_execution_tab.omnicure_ctrl.simulation_mode:
+            sim_mode = True
+        
+        if sim_mode:
             self.simulation_label.setText("Mode: Simulation")
         else:
             self.simulation_label.setText("Mode: Normal")
